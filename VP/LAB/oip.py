@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-# --- 1. ВХОДНИ ДАННИ ---
+# 1. ВХОДНИ ДАННИ
 A = 5          # Амплитуда
 f = 20         # Честота на сигнала
 fs = 100       # Честота на дискретизация
@@ -10,7 +10,7 @@ fs = 100       # Честота на дискретизация
 T = 1 / f      # Период: 0.05 s
 t_max_plot = 2 * T 
 
-# --- 2. ГЕНЕРИРАНЕ НА СИГНАЛИТЕ ---
+# 2. ГЕНЕРИРАНЕ НА СИГНАЛИТЕ
 # Аналогов сигнал
 t_continuous = np.linspace(0, t_max_plot, 1000) 
 x_continuous = A * np.sin(2 * np.pi * f * t_continuous)
@@ -19,7 +19,7 @@ x_continuous = A * np.sin(2 * np.pi * f * t_continuous)
 t_samples = np.arange(0, t_max_plot + 1/fs, 1/fs)
 x_samples = A * np.sin(2 * np.pi * f * t_samples)
 
-# --- 3. ВИЗУАЛИЗАЦИЯ ---
+# 3. ВИЗУАЛИЗАЦИЯ
 plt.figure(figsize=(12, 6))
 
 # Чертане на аналоговия сигнал

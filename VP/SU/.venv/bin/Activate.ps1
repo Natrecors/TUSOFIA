@@ -57,7 +57,7 @@ Param(
     $Prompt
 )
 
-<# Function declarations --------------------------------------------------- #>
+<# Function declarations---------------------------------------------#>
 
 <#
 .Synopsis
@@ -159,7 +159,7 @@ function Get-PyVenvConfig(
 }
 
 
-<# Begin Activate script --------------------------------------------------- #>
+<# Begin Activate script---------------------------------------------#>
 
 # Determine the containing directory of this script
 $VenvExecPath = Split-Path -Parent $MyInvocation.MyCommand.Definition

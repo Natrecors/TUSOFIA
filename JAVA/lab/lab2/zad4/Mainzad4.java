@@ -1,3 +1,5 @@
+package lab.lab2.zad4;
+
 class Employee {
     private String name;
     private double salary;

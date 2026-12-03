@@ -150,7 +150,7 @@ def search_by_barcode(product_list, barcode):
         print("Не е открит такъв продукт")
 
 def search_by_man(product_list, manufacturer):
-    print(f"--- Продукти на {manufacturer} ---")
+    print(f"Продукти на {manufacturer}")
     for item in product_list:
         if item.manufacturer == manufacturer:
             print(f"{item.name} - Цена: {item.price}")
@@ -176,13 +176,13 @@ p3 = Market(333, "Voda", "Bankya", 1.20, 100)
 
 product_list = [p1, p2, p3]
 
-print("\n--- Търсене по баркод ---")
+print("\nТърсене по баркод")
 search_by_barcode(product_list, 222)
 
-print("\n--- Търсене по производител ---")
+print("\nТърсене по производител")
 search_by_man(product_list, "Vereya")
 
-print("\n--- Продажба на продукт ---")
+print("\nПродажба на продукт")
 sell_product_by_name(product_list, "Mlyako", 5)
 sell_product_by_name(product_list, "Shokolad", 100)
 sell_product_by_name(product_list, "Hlyab", 1)

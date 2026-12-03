@@ -2,13 +2,13 @@ import numpy as np
 from scipy.io import wavfile
 import matplotlib.pyplot as plt
 
-# --- ПАРАМЕТРИ ---
+# ПАРАМЕТРИ
 sampling_rate = 44100
 frequency = 490          # Честота за Фак. No завършващ на 9
 duration = 1             # Продължителност 1 секунда
 amplitude = 1            # Амплитуда
 
-# --- ФУНКЦИИ ЗА ГЕНЕРИРАНЕ ---
+# ФУНКЦИИ ЗА ГЕНЕРИРАНЕ
 def generate_sine_wave(freq, dur, amp):
     t = np.linspace(0, dur, int(sampling_rate * dur), endpoint=False)
     signal = amp * np.sin(2 * np.pi * freq * t)
@@ -34,7 +34,7 @@ def generate_symetric_triangular_wave(freq, dur, amp):
     signal = 2 * amp * (1 - (2 / period) * np.abs((t % period) - (period / 2))) - 1
     return t, signal
 
-# --- ФУНКЦИИ ЗА ВИЗУАЛИЗАЦИЯ И ЗАПИС ---
+# ФУНКЦИИ ЗА ВИЗУАЛИЗАЦИЯ И ЗАПИС
 def visualize_signal(t, signal, title, filename):
     plt.figure(figsize=(10, 4))
     plt.plot(t, signal)
@@ -74,7 +74,7 @@ def save_wav(filename, signal):
         signal = signal / max_val
     wavfile.write(filename, sampling_rate, signal.astype(np.float32))
 
-# --- MAIN ---
+# MAIN
 def main():
     # 1. Sinusoidal
     t, sig_sin = generate_sine_wave(frequency, duration, amplitude)

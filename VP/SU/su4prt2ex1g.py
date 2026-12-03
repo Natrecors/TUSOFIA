@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox
 
-# --- 1. The Logic (Your Account Class) ---
+# 1. The Logic (Your Account Class)
 # I modified this slightly to RETURN strings instead of printing them,
 # so the GUI can decide how to show the text.
 class Account:
@@ -30,7 +30,7 @@ class Account:
             self.balance -= amount
             return True, f"Успешно изтеглихте {amount:.2f} лв."
 
-# --- 2. The Graphical Interface ---
+# 2. The Graphical Interface
 class BankApp:
     def __init__(self, root):
         self.root = root
@@ -40,7 +40,7 @@ class BankApp:
         # Initialize the account (Hardcoded for simplicity, or you could add a login screen)
         self.my_account = Account("BG123456", 100.00, "1234")
 
-        # --- UI Elements ---
+        # UI Elements
         
         # Title
         self.label_title = tk.Label(root, text="Банкомат", font=("Arial", 20, "bold"))
@@ -82,7 +82,7 @@ class BankApp:
         btn_exit = tk.Button(root, text="Изход", command=root.quit, width=10)
         btn_exit.pack(pady=20)
 
-    # --- Button Functions ---
+    # Button Functions
     
     def update_balance_label(self):
         self.var_balance.set(f"Баланс: {self.my_account.balance:.2f} лв.")
@@ -120,7 +120,7 @@ class BankApp:
         info_text = f"Номер на сметката: {self.my_account.account_number}\nБаланс: {self.my_account.balance:.2f} лв."
         messagebox.showinfo("Информация", info_text)
 
-# --- Main Execution ---
+# Main Execution
 if __name__ == "__main__":
     root = tk.Tk()
     app = BankApp(root)
